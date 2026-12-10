@@ -1,0 +1,10 @@
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\CMAKEFILES\F9E572070534EFB6F73355FC454D3A73\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/elias/Documents/GitHub/S1-Prog-Snake -BC:/Users/elias/Documents/GitHub/S1-Prog-Snake/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/Snake.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,3 @@
+C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/CMakeFiles/terminal_ctrl-populate.dir
+C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/CMakeFiles/ALL_BUILD.dir
+C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/CMakeFiles/ZERO_CHECK.dir

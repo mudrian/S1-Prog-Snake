@@ -1,0 +1,4 @@
+C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/snake.dir
+C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/ZERO_CHECK.dir
+C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-build/CMakeFiles/ALL_BUILD.dir

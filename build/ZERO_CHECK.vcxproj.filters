@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\CMakeFiles\f9e572070534efb6f73355fc454d3a73\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{D59EC115-8B4E-3BB3-91EB-336A8F53EB03}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

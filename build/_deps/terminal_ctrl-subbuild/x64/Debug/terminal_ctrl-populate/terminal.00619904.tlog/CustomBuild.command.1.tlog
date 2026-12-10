@@ -1,0 +1,150 @@
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\C7A2389474785A37D4D2D7E9F8E778E3\TERMINAL_CTRL-POPULATE-MKDIR.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -Dcfgdir=/Debug -P C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/tmp/terminal_ctrl-populate-mkdirs.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/Debug/terminal_ctrl-populate-mkdir
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\C7A2389474785A37D4D2D7E9F8E778E3\TERMINAL_CTRL-POPULATE-DOWNLOAD.RULE
+setlocal
+cd C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/tmp/terminal_ctrl-populate-gitclone.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/Debug/terminal_ctrl-populate-download
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\C7A2389474785A37D4D2D7E9F8E778E3\TERMINAL_CTRL-POPULATE-UPDATE.RULE
+setlocal
+cd C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-src
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -Dcan_fetch=YES -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/tmp/terminal_ctrl-populate-gitupdate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\C7A2389474785A37D4D2D7E9F8E778E3\TERMINAL_CTRL-POPULATE-PATCH.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/Debug/terminal_ctrl-populate-patch
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\C7A2389474785A37D4D2D7E9F8E778E3\TERMINAL_CTRL-POPULATE-CONFIGURE.RULE
+setlocal
+cd C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/Debug/terminal_ctrl-populate-configure
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\C7A2389474785A37D4D2D7E9F8E778E3\TERMINAL_CTRL-POPULATE-BUILD.RULE
+setlocal
+cd C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/Debug/terminal_ctrl-populate-build
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\C7A2389474785A37D4D2D7E9F8E778E3\TERMINAL_CTRL-POPULATE-INSTALL.RULE
+setlocal
+cd C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/Debug/terminal_ctrl-populate-install
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\C7A2389474785A37D4D2D7E9F8E778E3\TERMINAL_CTRL-POPULATE-TEST.RULE
+setlocal
+cd C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/Debug/terminal_ctrl-populate-test
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\1DE50C542956BF184AE08E244B973D44\TERMINAL_CTRL-POPULATE-COMPLETE.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/CMakeFiles/Debug
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/CMakeFiles/Debug/terminal_ctrl-populate-complete
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/Debug/terminal_ctrl-populate-done
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\8BB4F5371D413424FF775D06D0541448\TERMINAL_CTRL-POPULATE.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild -BC:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild --check-stamp-file C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

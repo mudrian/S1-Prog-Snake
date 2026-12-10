@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\c7a2389474785a37d4d2d7e9f8e778e3\terminal_ctrl-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\c7a2389474785a37d4d2d7e9f8e778e3\terminal_ctrl-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\c7a2389474785a37d4d2d7e9f8e778e3\terminal_ctrl-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\c7a2389474785a37d4d2d7e9f8e778e3\terminal_ctrl-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\c7a2389474785a37d4d2d7e9f8e778e3\terminal_ctrl-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\c7a2389474785a37d4d2d7e9f8e778e3\terminal_ctrl-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\c7a2389474785a37d4d2d7e9f8e778e3\terminal_ctrl-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\c7a2389474785a37d4d2d7e9f8e778e3\terminal_ctrl-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\1de50c542956bf184ae08e244b973d44\terminal_ctrl-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\8bb4f5371d413424ff775d06d0541448\terminal_ctrl-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\_deps\terminal_ctrl-subbuild\CMakeFiles\terminal_ctrl-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{FCB26E6D-7017-3B1B-A1D2-D1832CFB2969}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

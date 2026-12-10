@@ -1,0 +1,10 @@
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKEFILES\8BB4F5371D413424FF775D06D0541448\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild -BC:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

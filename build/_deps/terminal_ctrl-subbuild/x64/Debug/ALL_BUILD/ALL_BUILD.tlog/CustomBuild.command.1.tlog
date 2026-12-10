@@ -1,0 +1,10 @@
+^C:\USERS\ELIAS\DOCUMENTS\GITHUB\S1-PROG-SNAKE\BUILD\_DEPS\TERMINAL_CTRL-SUBBUILD\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild -BC:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild --check-stamp-file C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-subbuild/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
