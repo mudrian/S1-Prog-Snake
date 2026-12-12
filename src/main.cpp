@@ -4,9 +4,33 @@
 #include "struct_grille.hpp"
 #include "struct_position.hpp"
 #include "struct_serpent.hpp"
+#include <random>
 
 
 #include <terminal_ctrl.hpp>
+
+Position spawn_food(Grille grille, Serpent snake){
+    Position pose;
+    pose.x= snake.body[0].x;
+    pose.y=snake.body[0].y;
+    while(pose_serpent(snake,pose)){
+        std::random_device rdx;
+        std::uniform_int_distribution<int> coox(1,grille.width);
+        pose.x=coox(rdx);
+        std::random_device rdy;
+        std::uniform_int_distribution<int> cooy(1,grille.height);
+        pose.y=cooy(rdy);
+    }
+    return pose;
+}
+
+Position a_mange(Position food,Serpent snake,Grille grille){
+    if (food.x == snake.body[0].x && food.y == snake.body[0].y){
+        grandi(snake);
+        food=spawn_food(grille,snake);
+        return food;
+    }
+}
 
 int main() {
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
@@ -53,4 +77,10 @@ int main() {
     }
     Grille plateau = creer_grille(rep);
     Serpent snake = creer_serpent(rep,plateau);
+    Position food= spawn_food(plateau,snake);
+    while(mort==false){
+        avance(snake );
+        a_mange(food,snake,plateau);
+    }
+    std::cout<<"perdu ! Votre scroe est de "<< snake.score << std::endl;
 }
