@@ -13,7 +13,7 @@ Position spawn_food(Grille grille, Serpent snake){
     Position pose;
     pose.x= snake.body[0].x;
     pose.y=snake.body[0].y;
-    while(pose_serpent(snake,pose)){
+    while(pose_serpent(snake,pose,0)==false){
         std::random_device rdx;
         std::uniform_int_distribution<int> coox(1,grille.width);
         pose.x=coox(rdx);
@@ -71,7 +71,7 @@ int main() {
                 running = false;
             }
             avance(snake );
-            a_mange(food,snake,plateau);
+            food=a_mange(food,snake,plateau);
             if(mort(snake,plateau)){
                 std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
                 running =false;
