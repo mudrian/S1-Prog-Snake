@@ -44,6 +44,19 @@ int main() {
 
     bool running {true};
 
+    std::cout<<"tu veux une grille petite moyenne ou grande ?" << std::endl;
+    std::string rep="";
+    while (rep!= "petite" && rep!="moyenne" && rep!="grande"){
+        std::cin >> rep ;
+        if (rep!= "petite" && rep!="moyenne" && rep!="grande"){
+            std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit petite soit moyenne soit grande)" << std::endl;
+        }
+    }
+
+    Grille plateau = creer_grille(rep);
+    Serpent snake = creer_serpent(rep,plateau);
+    Position food= spawn_food(plateau,snake);
+
     while (running) {
         // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
@@ -52,34 +65,47 @@ int main() {
         std::cout << "Snake template\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
 
-        std::cout<<"tu veux une grille petite moyenne ou grande ?" << std::endl;
-        std::string rep="";
-        while (rep!= "petite" && rep!="moyenne" && rep!="grande"){
-            std::cin >> rep ;
-            if (rep!= "petite" && rep!="moyenne" && rep!="grande"){
-                std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit petite soit moyenne soit grande)" << std::endl;
-            }
-        }
-
-        Grille plateau = creer_grille(rep);
-        Serpent snake = creer_serpent(rep,plateau);
-        Position food= spawn_food(plateau,snake);
-
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 running = false;
             }
-            avance(snake );
-            food=a_mange(food,snake,plateau);
-            if(mort(snake,plateau)){
-                std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
-                running =false;
+            if (*key == terminal_ctrl::KeyCode::KEY_UP) {
+                dir temp=dir::Haut;
+                if(possible(temp,snake)){
+                    snake.direction = dir::Haut;
+                }
+            }
+            if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
+                dir temp=dir::Gauche;
+                if(possible(temp,snake)){
+                    snake.direction = dir::Gauche;
+                }
+            }
+            if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
+                dir temp=dir::Droite;
+                if(possible(temp,snake)){
+                    snake.direction = dir::Droite;
+                }
+            }
+            if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
+                dir temp=dir::Bas;
+                if(possible(temp,snake)){
+                    snake.direction = dir::Bas;
+                }
             }
         }
 
+        avance(snake );
+        new_impossible(snake);
+        food=a_mange(food,snake,plateau);
+        if(mort(snake,plateau)){
+            std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
+            running =false;
+        }
+
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     }
 
     terminal_ctrl::restore_default_attributes();

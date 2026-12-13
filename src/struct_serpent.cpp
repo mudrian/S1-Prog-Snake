@@ -4,6 +4,7 @@
 Serpent creer_serpent(std::string rep,Grille grille){
     Serpent snake;
     snake.direction=dir::Droite;
+    snake.impossible=dir::Gauche;
     snake.score=0;
     Position tete;
     tete.x=grille.width/2;
@@ -18,11 +19,30 @@ Serpent creer_serpent(std::string rep,Grille grille){
     return snake;
 }
 
-/*void direction(int val){
-    if (*key == terminal_ctrl::KeyCode::KEY_UP) {
-                direction = ;
+
+bool possible(dir direction,Serpent snake){
+    if (direction!=snake.impossible){
+        return true;
     }
-}*/
+    else{
+        return false;
+    }
+}
+
+void new_impossible(Serpent snake){
+    if (snake.direction==dir::Droite){
+        snake.impossible=dir::Gauche;
+    }
+    else if (snake.direction==dir::Haut){
+        snake.impossible=dir::Bas;
+    }
+    else if (snake.direction==dir::Gauche){
+        snake.impossible=dir::Droite;
+    }
+    else{
+        snake.impossible=dir::Haut;
+    }
+}
 
 void grandi(Serpent &snake ){
     Position pose;
