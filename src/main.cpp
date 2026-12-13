@@ -30,6 +30,7 @@ Position a_mange(Position food,Serpent snake,Grille grille){
         food=spawn_food(grille,snake);
         return food;
     }
+    return food;///warning
 }
 
 int main() {
@@ -51,10 +52,29 @@ int main() {
         std::cout << "Snake template\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
 
+        std::cout<<"tu veux une grille petite moyenne ou grande ?" << std::endl;
+        std::string rep="";
+        while (rep!= "petite" && rep!="moyenne" && rep!="grande"){
+            std::cin >> rep ;
+            if (rep!= "petite" && rep!="moyenne" && rep!="grande"){
+                std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit petite soit moyenne soit grande)" << std::endl;
+            }
+        }
+
+        Grille plateau = creer_grille(rep);
+        Serpent snake = creer_serpent(rep,plateau);
+        Position food= spawn_food(plateau,snake);
+
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 running = false;
+            }
+            avance(snake );
+            a_mange(food,snake,plateau);
+            if(mort(snake,plateau)){
+                std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
+                running =false;
             }
         }
 
@@ -66,21 +86,4 @@ int main() {
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
-
-    std::cout<<"tu veux une grille petite moyenne ou grande ?" << std::endl;
-    std::string rep="";
-    while (rep!= "petite" || rep!="moyenne" || rep!="grande"){
-        std::cin >> rep ;
-        if (rep!= "petite" || rep!="moyenne" || rep!="grande"){
-            std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit petite soit moyenne soit grande)" << std::endl;
-        }
-    }
-    Grille plateau = creer_grille(rep);
-    Serpent snake = creer_serpent(rep,plateau);
-    Position food= spawn_food(plateau,snake);
-    while(mort==false){
-        avance(snake );
-        a_mange(food,snake,plateau);
-    }
-    std::cout<<"perdu ! Votre scroe est de "<< snake.score << std::endl;
 }
