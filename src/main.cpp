@@ -4,27 +4,24 @@
 #include "struct_grille.hpp"
 #include "struct_position.hpp"
 #include "struct_serpent.hpp"
-#include <random>
+#include <ctime>
+#include <cstdlib>
 
 
 #include <terminal_ctrl.hpp>
 
 Position spawn_food(Grille grille, Serpent snake){
     Position pose;
-    pose.x= snake.body[0].x;
-    pose.y=snake.body[0].y;
-    while(pose_serpent(snake,pose,0)==false){
-        std::random_device rdx;
-        std::uniform_int_distribution<int> coox(1,grille.width);
-        pose.x=coox(rdx);
-        std::random_device rdy;
-        std::uniform_int_distribution<int> cooy(1,grille.height);
-        pose.y=cooy(rdy);
+    pose.x=std::rand() %(grille.width-2) +1;
+    pose.y=std::rand() %(grille.height-2) +1;
+    while(pose_serpent(snake,pose,0)){
+        pose.x=std::rand() %(grille.width-2) +1;
+        pose.y=std::rand() %(grille.height-2) +1;
     }
     return pose;
 }
 
-Position a_mange(Position food,Serpent snake,Grille grille){
+Position a_mange(Position food,Serpent &snake,Grille grille){
     if (food.x == snake.body[0].x && food.y == snake.body[0].y){
         grandi(snake);
         food=spawn_food(grille,snake);
@@ -34,6 +31,7 @@ Position a_mange(Position food,Serpent snake,Grille grille){
 }
 
 int main() {
+    std::srand(std::time(nullptr));
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode {};
@@ -56,14 +54,53 @@ int main() {
     Grille plateau = creer_grille(rep);
     Serpent snake = creer_serpent(rep,plateau);
     Position food= spawn_food(plateau,snake);
+    Position last_food=food;
+
+    
+
 
     while (running) {
         // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
+         std::vector<std::string>grille_ecran;
+
+        for (int x=0;x<plateau.width;x++){
+            grille_ecran.push_back("");
+            for (int y=0;y<plateau.height;y++){
+                grille_ecran[x].push_back('.');
+            }
+        }
+
+        for(int i=0;i<plateau.width;i++){
+            for(int j=0;j<plateau.height;j++){
+                if (i==0 || i==plateau.width -1 || j==0 || j==plateau.height -1){
+                    grille_ecran[i][j]='#';
+                }
+                if (i==food.x && j==food.y){
+                    grille_ecran[i][j]='@';
+                }
+                Position coo;
+                coo.x=i;
+                coo.y=j;
+                if(pose_serpent(snake,coo,1)){
+                    grille_ecran[i][j]='o';
+                }
+                if(i==snake.body[0].x && j==snake.body[0].y){
+                    grille_ecran[i][j]='O';
+                }
+            }
+        }
+        
         std::cout << "Snake template\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
+
+        for(int i=0;i<plateau.width;i++){
+            std::cout<< grille_ecran[i] << "\n";
+        }
+        // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
@@ -96,20 +133,36 @@ int main() {
             }
         }
 
-        avance(snake );
-        new_impossible(snake);
         food=a_mange(food,snake,plateau);
+        if(last_food.x==food.x && last_food.y==food.y){
+            avance(snake );
+        }
+        else{
+            last_food=food;
+        }
+        new_impossible(snake);
         if(mort(snake,plateau)){
-            std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
             running =false;
         }
 
-        // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     }
 
     terminal_ctrl::restore_default_attributes();
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
+
+    std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
+    std::cout<<"voulez vous refaire une partie ?"<<std::endl;
+    std::string rejoue="";
+    while (rejoue!= "non" && rejoue!="oui"){
+        std::cin >> rejoue ;
+        if (rejoue!= "non" && rejoue!="oui"){
+            std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit oui soit non)" << std::endl;
+        }
+    }
+    if (rejoue=="oui"){
+        main();
+    }
+
 }

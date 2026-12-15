@@ -29,7 +29,7 @@ bool possible(dir direction,Serpent snake){
     }
 }
 
-void new_impossible(Serpent snake){
+void new_impossible(Serpent &snake){
     if (snake.direction==dir::Droite){
         snake.impossible=dir::Gauche;
     }
@@ -47,20 +47,20 @@ void new_impossible(Serpent snake){
 void grandi(Serpent &snake ){
     Position pose;
     if (snake.direction==dir::Droite){
-        pose.x=snake.body[0].x+1;
-        pose.y=snake.body[0].y;
-    }
-    if (snake.direction==dir::Gauche){
-        pose.x=snake.body[0].x-1;
-        pose.y=snake.body[0].y;
-    }
-    if (snake.direction==dir::Haut){
         pose.x=snake.body[0].x;
         pose.y=snake.body[0].y+1;
     }
-    if (snake.direction==dir::Bas){
+    if (snake.direction==dir::Gauche){
         pose.x=snake.body[0].x;
         pose.y=snake.body[0].y-1;
+    }
+    if (snake.direction==dir::Haut){
+        pose.x=snake.body[0].x-1;
+        pose.y=snake.body[0].y;
+    }
+    if (snake.direction==dir::Bas){
+        pose.x=snake.body[0].x+1;
+        pose.y=snake.body[0].y;
     }
     snake.body.insert(snake.body.begin(),pose);
     snake.score+=1;
@@ -89,8 +89,8 @@ bool pose_serpent(Serpent &snake, Position pose,int i){
 }
 
 bool mort(Serpent &snake, Grille grille){
-    if (snake.body[0].x<grille.width && snake.body[0].x>0){
-        if (snake.body[0].y<grille.height && snake.body[0].y>0){
+    if (snake.body[0].x<grille.width-1 && snake.body[0].x>0){
+        if (snake.body[0].y<grille.height-1 && snake.body[0].y>0){
             return pose_serpent(snake, snake.body[0],1);
         }
     }

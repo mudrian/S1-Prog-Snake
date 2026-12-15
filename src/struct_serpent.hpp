@@ -26,4 +26,4 @@ void grandi(Serpent &snake );
 bool mort(Serpent &snake, Grille grille);
 bool pose_serpent(Serpent &snake, Position pose,int i);
 bool possible(dir direction,Serpent snake);
-void new_impossible(Serpent snake);
+void new_impossible(Serpent &snake);

@@ -6,8 +6,8 @@ Grille creer_grille(std::string rep)
 {
     Grille grille;
     if (rep=="petite"){
-        grille.width=15;
-        grille.height=15;
+        grille.width=10;
+        grille.height=30;
     }
     else if (rep=="moyenne"){
         grille.width=20;
