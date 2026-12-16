@@ -1,6 +1,7 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
+#include <vector>
 #include "struct_grille.hpp"
 #include "struct_position.hpp"
 #include "struct_serpent.hpp"
@@ -10,24 +11,34 @@
 
 #include <terminal_ctrl.hpp>
 
-Position spawn_food(Grille grille, Serpent snake){
+Position spawn_food(Grille grille, Serpent snake,std::vector<Position> lmur){
     Position pose;
     pose.x=std::rand() %(grille.width-2) +1;
     pose.y=std::rand() %(grille.height-2) +1;
-    while(pose_serpent(snake,pose,0)){
+    while(pose_serpent(snake,pose,0) || pose_mur(pose,lmur)){
         pose.x=std::rand() %(grille.width-2) +1;
         pose.y=std::rand() %(grille.height-2) +1;
     }
     return pose;
 }
 
-Position a_mange(Position food,Serpent &snake,Grille grille){
+Position a_mange(Position food,Serpent &snake,Grille grille,std::vector<Position> lmur){
     if (food.x == snake.body[0].x && food.y == snake.body[0].y){
         grandi(snake);
-        food=spawn_food(grille,snake);
+        food=spawn_food(grille,snake,lmur);
         return food;
     }
     return food;///warning
+}
+
+bool victoire(Serpent &snake, Grille grille,std::vector<Position> lmur){
+    int nbr=(grille.width -2)*(grille.height -2)-lmur.size();
+    if(nbr==snake.score +3){
+        return true;
+    }
+    else{
+        return false;
+    }
 }
 
 int main() {
@@ -51,12 +62,26 @@ int main() {
         }
     }
 
+    std::string diff="";
+    if (rep=="moyenne"){
+        std::cout<<"tu veux une map facile, medium ou difficile ?" << std::endl;
+        while (diff!= "facile" && diff!="medium" && diff!="difficile"){
+            std::cin >> diff ;
+            if (diff!= "facile" && diff!="moyenne" && diff!="difficile"){
+                std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit facile soit medium soit difficile)" << std::endl;
+            }
+        }
+    }
+    
+
     Grille plateau = creer_grille(rep);
     Serpent snake = creer_serpent(rep,plateau);
-    Position food= spawn_food(plateau,snake);
+    std::vector<Position>lmur=murs_internes(diff);
+    Position food= spawn_food(plateau,snake,lmur);
     Position last_food=food;
-
     
+
+    int win=0;
 
 
     while (running) {
@@ -64,7 +89,8 @@ int main() {
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
-         std::vector<std::string>grille_ecran;
+        
+        std::vector<std::string>grille_ecran;
 
         for (int x=0;x<plateau.width;x++){
             grille_ecran.push_back("");
@@ -90,6 +116,11 @@ int main() {
                 if(i==snake.body[0].x && j==snake.body[0].y){
                     grille_ecran[i][j]='O';
                 }
+                if (rep=="moyenne"){
+                    if(pose_mur(coo,lmur)){
+                        grille_ecran[i][j]='#';
+                    }
+                }
             }
         }
         
@@ -100,7 +131,7 @@ int main() {
             std::cout<< grille_ecran[i] << "\n";
         }
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
@@ -133,7 +164,7 @@ int main() {
             }
         }
 
-        food=a_mange(food,snake,plateau);
+        food=a_mange(food,snake,plateau,lmur);
         if(last_food.x==food.x && last_food.y==food.y){
             avance(snake );
         }
@@ -141,8 +172,12 @@ int main() {
             last_food=food;
         }
         new_impossible(snake);
-        if(mort(snake,plateau)){
+        if(mort(snake,plateau,lmur)){
             running =false;
+        }
+        if(victoire(snake,plateau,lmur)){
+            running =false;
+            win=1;
         }
 
     }
@@ -152,7 +187,13 @@ int main() {
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
 
-    std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
+    if(win==1){
+        std::cout<<"Bravo ! Vous avez gagné la partie ! Votre score est de "<< snake.score << std::endl;
+    }
+    else{
+        std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
+    }
+
     std::cout<<"voulez vous refaire une partie ?"<<std::endl;
     std::string rejoue="";
     while (rejoue!= "non" && rejoue!="oui"){
