@@ -88,11 +88,13 @@ bool pose_serpent(Serpent &snake, Position pose,int i){
     }
 }
 
-bool mort(Serpent &snake, Grille grille,std::vector<Position> lmur){
+bool mort(Serpent &snake, Grille grille,std::vector<Position> lmur,std::string diff){
     if (snake.body[0].x<grille.width-1 && snake.body[0].x>0){
         if (snake.body[0].y<grille.height-1 && snake.body[0].y>0){
-            if (pose_mur(snake.body[0],lmur)){
-                return true;
+            if(diff=="medium" || diff=="difficile"){
+                if (pose_mur(snake.body[0],lmur)){
+                    return true;
+                }
             }
             return pose_serpent(snake, snake.body[0],1);
         }

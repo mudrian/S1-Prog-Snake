@@ -31,8 +31,11 @@ Position a_mange(Position food,Serpent &snake,Grille grille,std::vector<Position
     return food;///warning
 }
 
-bool victoire(Serpent &snake, Grille grille,std::vector<Position> lmur){
-    int nbr=(grille.width -2)*(grille.height -2)-lmur.size();
+bool victoire(Serpent &snake, Grille grille,std::vector<Position> lmur,std::string diff){
+    int nbr=(grille.width -2)*(grille.height -2)-1;
+    if (diff=="medium" || diff=="difficile"){
+        nbr=nbr-lmur.size();
+    }
     if(nbr==snake.score +3){
         return true;
     }
@@ -71,6 +74,26 @@ int main() {
                 std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit facile soit medium soit difficile)" << std::endl;
             }
         }
+    }
+    
+    std::cout<<"tu veux une vitesse de type tortue serpent lievre ou evolutive ?" << std::endl;
+    std::string vitesse="";
+    while (vitesse!= "tortue" && vitesse!="serpent" && vitesse!="lievre" && vitesse!="evolutive"){
+        std::cin >> vitesse ;
+        if (vitesse!= "tortue" && vitesse!="serpent" && vitesse!="lievre" && vitesse!="evolutive"){
+            std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit tortue soit serpent soit lievre soit evolutive)" << std::endl;
+        }
+    }
+
+    int v=0;
+    if(vitesse=="tortue"){
+        v=750;
+    }
+    if(vitesse=="serpent" || vitesse=="evolutive"){
+        v=500;
+    }
+    if(vitesse=="lievre"){
+        v=350;
     }
     
 
@@ -131,7 +154,7 @@ int main() {
             std::cout<< grille_ecran[i] << "\n";
         }
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        std::this_thread::sleep_for(std::chrono::milliseconds(v));
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
@@ -170,12 +193,13 @@ int main() {
         }
         else{
             last_food=food;
+            v+=20;
         }
         new_impossible(snake);
-        if(mort(snake,plateau,lmur)){
+        if(mort(snake,plateau,lmur,diff)){
             running =false;
         }
-        if(victoire(snake,plateau,lmur)){
+        if(victoire(snake,plateau,lmur,diff)){
             running =false;
             win=1;
         }

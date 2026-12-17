@@ -40,7 +40,7 @@ while(error_code AND number_of_tries LESS ${max_tries})
     execute_process(COMMAND ${CMAKE_COMMAND} -E sleep 0)
   endif()
   execute_process(
-    COMMAND "C:/Users/elias/AppData/Local/GitHubDesktop/app-3.6.10/resources/app/git/cmd/git.exe"
+    COMMAND "C:/Program Files/Git/cmd/git.exe"
             clone --no-checkout --config "advice.detachedHead=false" "https://github.com/dsmtE/terminal_ctrl" "terminal_ctrl-src"
     WORKING_DIRECTORY "C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps"
     RESULT_VARIABLE error_code
@@ -56,7 +56,7 @@ if(error_code)
 endif()
 
 execute_process(
-  COMMAND "C:/Users/elias/AppData/Local/GitHubDesktop/app-3.6.10/resources/app/git/cmd/git.exe"
+  COMMAND "C:/Program Files/Git/cmd/git.exe"
           checkout "a911d289c86f812f02de5e16b4d39992b1d117cd" --
   WORKING_DIRECTORY "C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-src"
   RESULT_VARIABLE error_code
@@ -69,7 +69,7 @@ endif()
 set(init_submodules TRUE)
 if(init_submodules)
   execute_process(
-    COMMAND "C:/Users/elias/AppData/Local/GitHubDesktop/app-3.6.10/resources/app/git/cmd/git.exe" 
+    COMMAND "C:/Program Files/Git/cmd/git.exe" 
             submodule update --recursive --init 
     WORKING_DIRECTORY "C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/_deps/terminal_ctrl-src"
     RESULT_VARIABLE error_code

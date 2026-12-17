@@ -1,8 +1,0 @@
-================================================================================
-Linker Errors
-Generated: 2026-12-16T20:32:21.764Z
-Total Errors: 1
-================================================================================
-
-[LNK1168] (MSVC)
-nous ne pouvons pas ouvrir C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\Debug\snake.exe pour l'écriture (code d'erreur : 32) [C:\Users\elias\Documents\GitHub\S1-Prog-Snake\build\snake.vcxproj]

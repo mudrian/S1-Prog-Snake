@@ -18,10 +18,10 @@ project(terminal_ctrl-populate NONE)
 
 # Pass through things we've already detected in the main project to avoid
 # paying the cost of redetecting them again in ExternalProject_Add()
-set(GIT_EXECUTABLE [==[C:/Users/elias/AppData/Local/GitHubDesktop/app-3.6.10/resources/app/git/cmd/git.exe]==])
-set(Git_VERSION [==[2.56.0.windows.4]==])
+set(GIT_EXECUTABLE [==[C:/Program Files/Git/cmd/git.exe]==])
+set(Git_VERSION [==[2.56.1.windows.2]==])
 set_property(GLOBAL PROPERTY _CMAKE_FindGit_GIT_EXECUTABLE_VERSION
-  [==[C:/Users/elias/AppData/Local/GitHubDesktop/app-3.6.10/resources/app/git/cmd/git.exe;2.56.0.windows.4]==]
+  [==[C:/Program Files/Git/cmd/git.exe;2.56.1.windows.2]==]
 )
 
 

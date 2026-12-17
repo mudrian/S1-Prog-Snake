@@ -15,6 +15,7 @@ FetchContent_MakeAvailable(terminal_ctrl)
 
 add_executable(snake src/main.cpp src/struct_grille.cpp src/struct_position.cpp src/struct_serpent.cpp)
 target_compile_features(snake PRIVATE cxx_std_20)
+target_include_directories(snake PUBLIC "src/")
 
 # terminal_ctrl
 target_link_libraries(snake PRIVATE terminal_ctrl)

@@ -1151,7 +1151,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "C:/Users/elias/AppData/Local/GitHubDesktop/app-3.6.10/resources/app/git/cmd/git.exe"
+			"value" : "C:/Program Files/Git/cmd/git.exe"
 		},
 		{
 			"name" : "Snake_BINARY_DIR",

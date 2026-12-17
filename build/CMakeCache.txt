@@ -214,7 +214,7 @@ FETCHCONTENT_UPDATES_DISCONNECTED:BOOL=OFF
 FETCHCONTENT_UPDATES_DISCONNECTED_TERMINAL_CTRL:BOOL=OFF
 
 //Git command line client
-GIT_EXECUTABLE:FILEPATH=C:/Users/elias/AppData/Local/GitHubDesktop/app-3.6.10/resources/app/git/cmd/git.exe
+GIT_EXECUTABLE:FILEPATH=C:/Program Files/Git/cmd/git.exe
 
 //Value Computed by CMake
 Snake_BINARY_DIR:STATIC=C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build
