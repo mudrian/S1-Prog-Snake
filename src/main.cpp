@@ -44,6 +44,37 @@ bool victoire(Serpent &snake, Grille grille,std::vector<Position> lmur,std::stri
     }
 }
 
+int param(int p){
+    if(p==0){
+        std::cout<<"veux tu passer les controles en ZQSD ? (ils doivent etre remis à chaque partie)" << std::endl;
+        std::string controle="";
+        while (controle!= "oui" && controle!="non"){
+            std::cin >> controle ;
+            if (controle=="oui"){
+                p=1;
+                std::cout<<"pense à verifier que la touche maj n'est pas activé !" << std::endl;
+            }
+            if (controle!= "oui" && controle!="non"){
+                std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit oui soit non)" << std::endl;
+            }
+        }
+    }
+    else{
+        std::cout<<"veux tu passer les controles en fleches ? (ils doivent etre remis à chaque partie)" << std::endl;
+        std::string controle="";
+        while (controle!= "oui" && controle!="non"){
+            std::cin >> controle ;
+            if (controle=="oui"){
+                p=0;
+            }
+            if (controle!= "oui" && controle!="non"){
+                std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit oui soit non)" << std::endl;
+            }
+        }
+    }
+    return p;
+}
+
 int main() {
     std::srand(std::time(nullptr));
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
@@ -53,6 +84,7 @@ int main() {
 
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
+    int p=0;
 
     bool running {true};
 
@@ -60,6 +92,11 @@ int main() {
     std::string rep="";
     while (rep!= "petite" && rep!="moyenne" && rep!="grande"){
         std::cin >> rep ;
+        if (rep=="parametre"){
+            p=param(p);
+            std::cout<<"tu veux une grille petite moyenne ou grande ?" << std::endl;
+            std::cin >> rep ;
+        }
         if (rep!= "petite" && rep!="moyenne" && rep!="grande"){
             std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit petite soit moyenne soit grande)" << std::endl;
         }
@@ -70,8 +107,13 @@ int main() {
         std::cout<<"tu veux une map facile, medium ou difficile ?" << std::endl;
         while (diff!= "facile" && diff!="medium" && diff!="difficile"){
             std::cin >> diff ;
+            if (diff=="parametre"){
+            p=param(p);
+            std::cout<<"tu veux une map facile, medium ou difficile ?" << std::endl;
+            std::cin >> diff ;
+            }
             if (diff!= "facile" && diff!="moyenne" && diff!="difficile"){
-                std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit facile soit medium soit difficile)" << std::endl;
+                std::cout << "tu ne m'as pas correctement repondu (tu dois ecrire soit facile soit medium soit difficile)" << std::endl;
             }
         }
     }
@@ -80,8 +122,13 @@ int main() {
     std::string vitesse="";
     while (vitesse!= "tortue" && vitesse!="serpent" && vitesse!="lievre" && vitesse!="evolutive"){
         std::cin >> vitesse ;
+        if (vitesse=="parametre"){
+            p=param(p);
+            std::cout<<"tu veux une vitesse de type tortue serpent lievre ou evolutive ?" << std::endl;
+            std::cin >> vitesse ;
+        }
         if (vitesse!= "tortue" && vitesse!="serpent" && vitesse!="lievre" && vitesse!="evolutive"){
-            std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit tortue soit serpent soit lievre soit evolutive)" << std::endl;
+            std::cout << "tu ne m'as pas correctement repondu (tu dois ecrire soit tortue soit serpent soit lievre soit evolutive)" << std::endl;
         }
     }
 
@@ -118,7 +165,7 @@ int main() {
         for (int x=0;x<plateau.width;x++){
             grille_ecran.push_back("");
             for (int y=0;y<plateau.height;y++){
-                grille_ecran[x].push_back('.');
+                grille_ecran[x].push_back(' ');
             }
         }
 
@@ -161,30 +208,59 @@ int main() {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 running = false;
             }
-            if (*key == terminal_ctrl::KeyCode::KEY_UP) {
-                dir temp=dir::Haut;
-                if(possible(temp,snake)){
-                    snake.direction = dir::Haut;
+            if (p==0){
+                if (*key == terminal_ctrl::KeyCode::KEY_UP) {
+                    dir temp=dir::Haut;
+                    if(possible(temp,snake)){
+                        snake.direction = dir::Haut;
+                    }
+                }
+                if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
+                    dir temp=dir::Gauche;
+                    if(possible(temp,snake)){
+                        snake.direction = dir::Gauche;
+                    }
+                }
+                if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
+                    dir temp=dir::Droite;
+                    if(possible(temp,snake)){
+                        snake.direction = dir::Droite;
+                    }
+                }
+                if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
+                    dir temp=dir::Bas;
+                    if(possible(temp,snake)){
+                        snake.direction = dir::Bas;
+                    }
                 }
             }
-            if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
-                dir temp=dir::Gauche;
-                if(possible(temp,snake)){
-                    snake.direction = dir::Gauche;
+            else{
+                if (*key == terminal_ctrl::KeyCode::KEY_z) {
+                    dir temp=dir::Haut;
+                    if(possible(temp,snake)){
+                        snake.direction = dir::Haut;
+                    }
+                }
+                if (*key == terminal_ctrl::KeyCode::KEY_q) {
+                    dir temp=dir::Gauche;
+                    if(possible(temp,snake)){
+                        snake.direction = dir::Gauche;
+                    }
+                }
+                if (*key == terminal_ctrl::KeyCode::KEY_d) {
+                    dir temp=dir::Droite;
+                    if(possible(temp,snake)){
+                        snake.direction = dir::Droite;
+                    }
+                }
+                if (*key == terminal_ctrl::KeyCode::KEY_s) {
+                    dir temp=dir::Bas;
+                    if(possible(temp,snake)){
+                        snake.direction = dir::Bas;
+                    }
                 }
             }
-            if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
-                dir temp=dir::Droite;
-                if(possible(temp,snake)){
-                    snake.direction = dir::Droite;
-                }
-            }
-            if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
-                dir temp=dir::Bas;
-                if(possible(temp,snake)){
-                    snake.direction = dir::Bas;
-                }
-            }
+            
         }
 
         food=a_mange(food,snake,plateau,lmur);
@@ -193,7 +269,9 @@ int main() {
         }
         else{
             last_food=food;
-            v+=20;
+            if(vitesse=="evolutive"){
+                v=v-10;
+            }
         }
         new_impossible(snake);
         if(mort(snake,plateau,lmur,diff)){
@@ -212,7 +290,7 @@ int main() {
     terminal_ctrl::clear_screen();
 
     if(win==1){
-        std::cout<<"Bravo ! Vous avez gagné la partie ! Votre score est de "<< snake.score << std::endl;
+        std::cout<<"Bravo ! Vous avez gagne la partie ! Votre score est de "<< snake.score << std::endl;
     }
     else{
         std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
@@ -223,7 +301,7 @@ int main() {
     while (rejoue!= "non" && rejoue!="oui"){
         std::cin >> rejoue ;
         if (rejoue!= "non" && rejoue!="oui"){
-            std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit oui soit non)" << std::endl;
+            std::cout << "tu ne m'as pas correctement repondu (tu dois ecrire soit oui soit non)" << std::endl;
         }
     }
     if (rejoue=="oui"){
