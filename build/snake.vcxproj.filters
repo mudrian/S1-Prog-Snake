@@ -13,6 +13,12 @@
     <ClCompile Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\src\struct_serpent.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\src\pomme.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\src\parametre_et_victoire.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\CMakeLists.txt" />

@@ -368,6 +368,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\src\struct_grille.cpp" />
     <ClCompile Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\src\struct_position.cpp" />
     <ClCompile Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\src\struct_serpent.cpp" />
+    <ClCompile Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\src\pomme.cpp" />
+    <ClCompile Include="C:\Users\elias\Documents\GitHub\S1-Prog-Snake\src\parametre_et_victoire.cpp" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

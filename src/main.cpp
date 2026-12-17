@@ -5,75 +5,15 @@
 #include "struct_grille.hpp"
 #include "struct_position.hpp"
 #include "struct_serpent.hpp"
+#include "pomme.hpp"
+#include "parametre_et_victoire.hpp"
 #include <ctime>
 #include <cstdlib>
 
 
+
 #include <terminal_ctrl.hpp>
 
-Position spawn_food(Grille grille, Serpent snake,std::vector<Position> lmur){
-    Position pose;
-    pose.x=std::rand() %(grille.width-2) +1;
-    pose.y=std::rand() %(grille.height-2) +1;
-    while(pose_serpent(snake,pose,0) || pose_mur(pose,lmur)){
-        pose.x=std::rand() %(grille.width-2) +1;
-        pose.y=std::rand() %(grille.height-2) +1;
-    }
-    return pose;
-}
-
-Position a_mange(Position food,Serpent &snake,Grille grille,std::vector<Position> lmur){
-    if (food.x == snake.body[0].x && food.y == snake.body[0].y){
-        grandi(snake);
-        food=spawn_food(grille,snake,lmur);
-        return food;
-    }
-    return food;///warning
-}
-
-bool victoire(Serpent &snake, Grille grille,std::vector<Position> lmur,std::string diff){
-    int nbr=(grille.width -2)*(grille.height -2)-1;
-    if (diff=="medium" || diff=="difficile"){
-        nbr=nbr-lmur.size();
-    }
-    if(nbr==snake.score +3){
-        return true;
-    }
-    else{
-        return false;
-    }
-}
-
-int param(int p){
-    if(p==0){
-        std::cout<<"veux tu passer les controles en ZQSD ? (ils doivent etre remis à chaque partie)" << std::endl;
-        std::string controle="";
-        while (controle!= "oui" && controle!="non"){
-            std::cin >> controle ;
-            if (controle=="oui"){
-                p=1;
-                std::cout<<"pense à verifier que la touche maj n'est pas activé !" << std::endl;
-            }
-            if (controle!= "oui" && controle!="non"){
-                std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit oui soit non)" << std::endl;
-            }
-        }
-    }
-    else{
-        std::cout<<"veux tu passer les controles en fleches ? (ils doivent etre remis à chaque partie)" << std::endl;
-        std::string controle="";
-        while (controle!= "oui" && controle!="non"){
-            std::cin >> controle ;
-            if (controle=="oui"){
-                p=0;
-            }
-            if (controle!= "oui" && controle!="non"){
-                std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit oui soit non)" << std::endl;
-            }
-        }
-    }
-    return p;
-}
 
 int main() {
     std::srand(std::time(nullptr));
@@ -88,61 +28,21 @@ int main() {
 
     bool running {true};
 
-    std::cout<<"tu veux une grille petite moyenne ou grande ?" << std::endl;
-    std::string rep="";
-    while (rep!= "petite" && rep!="moyenne" && rep!="grande"){
-        std::cin >> rep ;
-        if (rep=="parametre"){
-            p=param(p);
-            std::cout<<"tu veux une grille petite moyenne ou grande ?" << std::endl;
-            std::cin >> rep ;
-        }
-        if (rep!= "petite" && rep!="moyenne" && rep!="grande"){
-            std::cout << "tu ne m'as pas correctement répondu (tu dois ecrire soit petite soit moyenne soit grande)" << std::endl;
-        }
-    }
-
-    std::string diff="";
-    if (rep=="moyenne"){
-        std::cout<<"tu veux une map facile, medium ou difficile ?" << std::endl;
-        while (diff!= "facile" && diff!="medium" && diff!="difficile"){
-            std::cin >> diff ;
-            if (diff=="parametre"){
-            p=param(p);
-            std::cout<<"tu veux une map facile, medium ou difficile ?" << std::endl;
-            std::cin >> diff ;
-            }
-            if (diff!= "facile" && diff!="moyenne" && diff!="difficile"){
-                std::cout << "tu ne m'as pas correctement repondu (tu dois ecrire soit facile soit medium soit difficile)" << std::endl;
-            }
-        }
-    }
-    
-    std::cout<<"tu veux une vitesse de type tortue serpent lievre ou evolutive ?" << std::endl;
-    std::string vitesse="";
-    while (vitesse!= "tortue" && vitesse!="serpent" && vitesse!="lievre" && vitesse!="evolutive"){
-        std::cin >> vitesse ;
-        if (vitesse=="parametre"){
-            p=param(p);
-            std::cout<<"tu veux une vitesse de type tortue serpent lievre ou evolutive ?" << std::endl;
-            std::cin >> vitesse ;
-        }
-        if (vitesse!= "tortue" && vitesse!="serpent" && vitesse!="lievre" && vitesse!="evolutive"){
-            std::cout << "tu ne m'as pas correctement repondu (tu dois ecrire soit tortue soit serpent soit lievre soit evolutive)" << std::endl;
-        }
-    }
+    // Appele des fonctions pour avoir les differents parametres
+    std::string rep=taille(p);
+    std::string diff=difficulte(p,rep);
+    std::string vit=vitesse(p);
 
     int v=0;
-    if(vitesse=="tortue"){
+    if(vit=="tortue"){
         v=750;
     }
-    if(vitesse=="serpent" || vitesse=="evolutive"){
+    if(vit=="serpent" || vit=="evolutive"){
         v=500;
     }
-    if(vitesse=="lievre"){
+    if(vit=="lievre"){
         v=350;
     }
-    
 
     Grille plateau = creer_grille(rep);
     Serpent snake = creer_serpent(rep,plateau);
@@ -159,7 +59,7 @@ int main() {
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
-        
+        //construction de la grille affichée
         std::vector<std::string>grille_ecran;
 
         for (int x=0;x<plateau.width;x++){
@@ -208,6 +108,7 @@ int main() {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 running = false;
             }
+            //condition pour avoir soit les fleches soit les touches zqsd
             if (p==0){
                 if (*key == terminal_ctrl::KeyCode::KEY_UP) {
                     dir temp=dir::Haut;
@@ -234,7 +135,7 @@ int main() {
                     }
                 }
             }
-            else{
+            if(p==1){
                 if (*key == terminal_ctrl::KeyCode::KEY_z) {
                     dir temp=dir::Haut;
                     if(possible(temp,snake)){
@@ -263,13 +164,14 @@ int main() {
             
         }
 
+        //boucle d'action du jeu
         food=a_mange(food,snake,plateau,lmur);
         if(last_food.x==food.x && last_food.y==food.y){
             avance(snake );
         }
         else{
             last_food=food;
-            if(vitesse=="evolutive"){
+            if(vit=="evolutive"){
                 v=v-10;
             }
         }
@@ -289,6 +191,7 @@ int main() {
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
 
+    //Message de fin
     if(win==1){
         std::cout<<"Bravo ! Vous avez gagne la partie ! Votre score est de "<< snake.score << std::endl;
     }
@@ -296,16 +199,7 @@ int main() {
         std::cout<<"perdu ! Votre score est de "<< snake.score << std::endl;
     }
 
-    std::cout<<"voulez vous refaire une partie ?"<<std::endl;
-    std::string rejoue="";
-    while (rejoue!= "non" && rejoue!="oui"){
-        std::cin >> rejoue ;
-        if (rejoue!= "non" && rejoue!="oui"){
-            std::cout << "tu ne m'as pas correctement repondu (tu dois ecrire soit oui soit non)" << std::endl;
-        }
-    }
-    if (rejoue=="oui"){
+    if (rejoue()){
         main();
     }
-
 }

@@ -98,7 +98,7 @@ events:
       The output was:
       0
       Version MSBuild 18.12.2-1.26514.2+04f6ca984 pour .NET Framework
-      La g├®n├®ration a d├®marr├® 17/12/2026 01:34:18.
+      La g├®n├®ration a d├®marr├® 17/12/2026 16:05:43.
       
       Projet "C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\4.5.0\\CompilerIdCXX\\CompilerIdCXX.vcxproj" sur le n┼ôud 1 (cibles par d├®faut).
       PrepareForBuild:
@@ -127,7 +127,7 @@ events:
           0 Avertissement(s)
           0 Erreur(s)
       
-      Temps ├®coul├® 00:00:01.16
+      Temps ├®coul├® 00:00:01.07
       
       
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
@@ -893,8 +893,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-o1tdkp"
-      binary: "C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-o1tdkp"
+      source: "C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-6n4x7b"
+      binary: "C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-6n4x7b"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
@@ -905,39 +905,39 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: false
       stdout: |
-        Change Dir: 'C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-o1tdkp'
+        Change Dir: 'C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-6n4x7b'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_db8be.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=18.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_46fe3.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=18.0 /v:n
         Version MSBuild 18.12.2-1.26514.2+04f6ca984 pour .NET Framework
-        La g├®n├®ration a d├®marr├® 17/12/2026 01:34:20.
+        La g├®n├®ration a d├®marr├® 17/12/2026 16:05:44.
         
-        Projet "C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-o1tdkp\\cmTC_db8be.vcxproj" sur le n┼ôud 1 (cibles par d├®faut).
+        Projet "C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6n4x7b\\cmTC_46fe3.vcxproj" sur le n┼ôud 1 (cibles par d├®faut).
         PrepareForBuild:
           La sortie structur├®e est activ├®e. La mise en forme du compilateur diagnostics refl├¿te la hi├®rarchie des erreurs. Pour plus dÔÇÖinformations, consultez https://aka.ms/cpp/structured-output.
-          Cr├®ation du r├®pertoire "C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-o1tdkp\\Debug\\".
-          Cr├®ation du r├®pertoire "cmTC_db8be.dir\\Debug\\cmTC_db8be.tlog\\".
+          Cr├®ation du r├®pertoire "C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6n4x7b\\Debug\\".
+          Cr├®ation du r├®pertoire "cmTC_46fe3.dir\\Debug\\cmTC_46fe3.tlog\\".
         InitializeBuildStatus:
-          Cr├®ation de "cmTC_db8be.dir\\Debug\\cmTC_db8be.tlog\\unsuccessfulbuild", car "AlwaysCreate" a ├®t├® sp├®cifi├®.
-          Mise ├á jour de l'horodatage "cmTC_db8be.dir\\Debug\\cmTC_db8be.tlog\\unsuccessfulbuild".
+          Cr├®ation de "cmTC_46fe3.dir\\Debug\\cmTC_46fe3.tlog\\unsuccessfulbuild", car "AlwaysCreate" a ├®t├® sp├®cifi├®.
+          Mise ├á jour de l'horodatage "cmTC_46fe3.dir\\Debug\\cmTC_46fe3.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /Fo"cmTC_db8be.dir\\Debug\\\\" /Fd"cmTC_db8be.dir\\Debug\\vc145.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp"
+          C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /Fo"cmTC_46fe3.dir\\Debug\\\\" /Fd"cmTC_46fe3.dir\\Debug\\vc145.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp"
           Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
           Copyright (C) Microsoft Corporation. Tous droits r├®serv├®s.
-          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /Fo"cmTC_db8be.dir\\Debug\\\\" /Fd"cmTC_db8be.dir\\Debug\\vc145.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp"
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /Fo"cmTC_46fe3.dir\\Debug\\\\" /Fd"cmTC_46fe3.dir\\Debug\\vc145.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp"
           CMakeCXXCompilerABI.cpp
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-o1tdkp\\Debug\\cmTC_db8be.exe" /INCREMENTAL /ILK:"cmTC_db8be.dir\\Debug\\cmTC_db8be.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-o1tdkp/Debug/cmTC_db8be.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-o1tdkp/Debug/cmTC_db8be.lib" /MACHINE:X64  /machine:x64 cmTC_db8be.dir\\Debug\\CMakeCXXCompilerABI.obj
-          cmTC_db8be.vcxproj -> C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-o1tdkp\\Debug\\cmTC_db8be.exe
+          C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6n4x7b\\Debug\\cmTC_46fe3.exe" /INCREMENTAL /ILK:"cmTC_46fe3.dir\\Debug\\cmTC_46fe3.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-6n4x7b/Debug/cmTC_46fe3.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-6n4x7b/Debug/cmTC_46fe3.lib" /MACHINE:X64  /machine:x64 cmTC_46fe3.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_46fe3.vcxproj -> C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6n4x7b\\Debug\\cmTC_46fe3.exe
         FinalizeBuildStatus:
-          Suppression du fichier "cmTC_db8be.dir\\Debug\\cmTC_db8be.tlog\\unsuccessfulbuild".
-          Mise ├á jour de l'horodatage "cmTC_db8be.dir\\Debug\\cmTC_db8be.tlog\\cmTC_db8be.lastbuildstate".
-        G├®n├®ration du projet "C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-o1tdkp\\cmTC_db8be.vcxproj" termin├®e (cibles par d├®faut).
+          Suppression du fichier "cmTC_46fe3.dir\\Debug\\cmTC_46fe3.tlog\\unsuccessfulbuild".
+          Mise ├á jour de l'horodatage "cmTC_46fe3.dir\\Debug\\cmTC_46fe3.tlog\\cmTC_46fe3.lastbuildstate".
+        G├®n├®ration du projet "C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6n4x7b\\cmTC_46fe3.vcxproj" termin├®e (cibles par d├®faut).
         
         La g├®n├®ration a r├®ussi.
             0 Avertissement(s)
             0 Erreur(s)
         
-        Temps ├®coul├® 00:00:00.86
+        Temps ├®coul├® 00:00:00.70
         
       exitCode: 0
   -
@@ -950,7 +950,7 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)(\\.exe)?"?( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
-        link line: [  C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-o1tdkp\\Debug\\cmTC_db8be.exe" /INCREMENTAL /ILK:"cmTC_db8be.dir\\Debug\\cmTC_db8be.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-o1tdkp/Debug/cmTC_db8be.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-o1tdkp/Debug/cmTC_db8be.lib" /MACHINE:X64  /machine:x64 cmTC_db8be.dir\\Debug\\CMakeCXXCompilerABI.obj] ==> linker [C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe]
+        link line: [  C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\elias\\Documents\\GitHub\\S1-Prog-Snake\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6n4x7b\\Debug\\cmTC_46fe3.exe" /INCREMENTAL /ILK:"cmTC_46fe3.dir\\Debug\\cmTC_46fe3.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-6n4x7b/Debug/cmTC_46fe3.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/elias/Documents/GitHub/S1-Prog-Snake/build/CMakeFiles/CMakeScratch/TryCompile-6n4x7b/Debug/cmTC_46fe3.lib" /MACHINE:X64  /machine:x64 cmTC_46fe3.dir\\Debug\\CMakeCXXCompilerABI.obj] ==> linker [C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe]
         linker tool for 'CXX': C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/HostX64/x64/link.exe 
         implicit libs: []
         implicit objs: []

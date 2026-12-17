@@ -21,6 +21,7 @@ Serpent creer_serpent(std::string rep,Grille grille){
 
 
 bool possible(dir direction,Serpent snake){
+    //fonction renvoyant si il est possible d'aller dans la direction préssé sur le clavier
     if (direction!=snake.impossible){
         return true;
     }
@@ -30,6 +31,7 @@ bool possible(dir direction,Serpent snake){
 }
 
 void new_impossible(Serpent &snake){
+    //fonction determinant la nouvelle direction impossible à éxécuter
     if (snake.direction==dir::Droite){
         snake.impossible=dir::Gauche;
     }
@@ -45,6 +47,7 @@ void new_impossible(Serpent &snake){
 }
 
 void grandi(Serpent &snake ){
+    //fonction qui fait avancer le serpent lorsque celui ci mange un fruit
     Position pose;
     if (snake.direction==dir::Droite){
         pose.x=snake.body[0].x;
@@ -67,6 +70,7 @@ void grandi(Serpent &snake ){
 }
 
 void avance(Serpent &snake ){
+    //fonction faisant avancer le serpent lorsque celui ci ne mange pas de fruit
     snake.body.pop_back();
     grandi(snake);
     snake.score-=1;
@@ -74,6 +78,7 @@ void avance(Serpent &snake ){
 
 
 bool pose_serpent(Serpent &snake, Position pose,int i){
+    //fonction renvoyant si la coordonnée de pose est un emplacement sur lequel se trouve une partie du corps du serpent
     int pres=0;
     for (;i<snake.body.size();i++){
         if (pose.x==snake.body[i].x && pose.y== snake.body[i].y){
@@ -89,6 +94,7 @@ bool pose_serpent(Serpent &snake, Position pose,int i){
 }
 
 bool mort(Serpent &snake, Grille grille,std::vector<Position> lmur,std::string diff){
+    //fonction renvoyant si la tete du serpent c'est heurté à son corps ou un mur
     if (snake.body[0].x<grille.width-1 && snake.body[0].x>0){
         if (snake.body[0].y<grille.height-1 && snake.body[0].y>0){
             if(diff=="medium" || diff=="difficile"){

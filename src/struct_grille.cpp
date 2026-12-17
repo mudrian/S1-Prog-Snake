@@ -23,7 +23,11 @@ Grille creer_grille(std::string rep)
 }
 
 std::vector<Position> murs_internes(std::string diff){
+    //fonction permettant d'initialiser les murs si la grille est de taille moyenne et que le niveau de difficulté le demande
     std::vector<Position> lmur={};
+    if (diff=="facile"){
+        return lmur;
+    }
     if(diff=="medium" || "difficile"){
         for (int i=3;i<16;i=i+4){
             for (int j=3;j<7;j=j+3){
@@ -74,6 +78,7 @@ std::vector<Position> murs_internes(std::string diff){
 }
 
 bool pose_mur(Position pose,std::vector<Position>lmur){
+    //fonction renvoyant si la coordonnée de pose est un emplacement de mur interne
     int pres=0;
     for (int i=0;i<lmur.size();i++){
         if (pose.x==lmur[i].x && pose.y== lmur[i].y){
